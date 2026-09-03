@@ -1,6 +1,6 @@
-x = 0
-y = 0
-z = 0
+x = int(input("enter initial value for x:"))
+y = int(input("enter initial value for x:"))
+z = int(input("enter initial value for x:"))
 
 for i in range(10):
 
