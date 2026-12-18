@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauss-Seidel Method</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    padding: 30px;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    max-width: 750px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px #ccc;
+}
+
+input {
+    width: 90px;
+    padding: 10px;
+    margin: 8px;
+}
+
+button {
+    padding: 12px 25px;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+th {
+    background: #222;
+    color: white;
+}
+
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>GAUSS-SEIDEL METHOD</h1>
+    <p>Numerical Solution of Simultaneous Linear Equations</p>
+
+    <h3>Enter Initial Values</h3>
+
+    <label>X:</label>
+    <input type="number" id="x" value="0" step="any">
+
+    <label>Y:</label>
+    <input type="number" id="y" value="0" step="any">
+
+    <label>Z:</label>
+    <input type="number" id="z" value="0" step="any">
+
+    <br><br>
+    <button onclick="calculate()">Calculate</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Iteration</th>
+                <th>X</th>
+                <th>Y</th>
+                <th>Z</th>
+            </tr>
+        </thead>
+        <tbody id="results"></tbody>
+    </table>
+
+    <div class="result" id="answer"></div>
+</div>
+
+<script>
+function calculate() {
+    let x = Number(document.getElementById("x").value);
+    let y = Number(document.getElementById("y").value);
+    let z = Number(document.getElementById("z").value);
+
+    if (![x, y, z].every(Number.isFinite)) {
+        alert("Please enter valid initial values.");
+        return;
+    }
+
+    let output = "";
+
+    for (let i = 0; i < 10; i++) {
+        let xNew = (12 - y - z) / 10;
+        let yNew = (13 - 2 * xNew - z) / 10;
+        let zNew = (14 - 2 * xNew - 2 * yNew) / 10;
+
+        x = xNew;
+        y = yNew;
+        z = zNew;
+
+        output += `<tr>
+            <td>${i + 1}</td>
+            <td>${x.toFixed(6)}</td>
+            <td>${y.toFixed(6)}</td>
+            <td>${z.toFixed(6)}</td>
+        </tr>`;
+    }
+
+    document.getElementById("results").innerHTML = output;
+
+    document.getElementById("answer").innerHTML =
+        `Final Answer: X = ${x.toFixed(6)}, Y = ${y.toFixed(6)}, Z = ${z.toFixed(6)}`;
+}
+</script>
+</body>
+</html>
